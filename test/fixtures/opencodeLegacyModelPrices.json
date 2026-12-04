@@ -1,18 +1,8 @@
 {
-  "captured": "2026-11-18",
+  "captured": "2026-12-04",
   "command": "npx -y opencode-ai@1.19.6 models --refresh --verbose",
   "records": 76,
   "models": [
-    {
-      "provider": "opencode",
-      "id": "beam-free",
-      "modelID": "beam-free",
-      "cost": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
-      }
-    },
     {
       "provider": "opencode",
       "id": "big-pickle",
@@ -65,26 +55,6 @@
     },
     {
       "provider": "opencode",
-      "id": "inkling-2-small-free",
-      "modelID": "inkling-2-small-free",
-      "cost": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
-      }
-    },
-    {
-      "provider": "opencode",
-      "id": "longcat-2.5-free",
-      "modelID": "longcat-2.5-free",
-      "cost": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
-      }
-    },
-    {
-      "provider": "opencode",
       "id": "mimo-v2.6-flash-free",
       "modelID": "mimo-v2.6-flash-free",
       "cost": {
@@ -114,23 +84,23 @@
       }
     },
     {
-      "provider": "mistral",
-      "id": "codestral-2508",
-      "modelID": "codestral-2508",
+      "provider": "opencode",
+      "id": "seaglass-alpha-free",
+      "modelID": "seaglass-alpha-free",
       "cost": {
-        "input": 0.3,
-        "output": 0.9,
-        "cache_read": 0.03
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
       }
     },
     {
-      "provider": "mistral",
-      "id": "codestral-latest",
-      "modelID": "codestral-latest",
+      "provider": "opencode",
+      "id": "tidepool-alpha-free",
+      "modelID": "tidepool-alpha-free",
       "cost": {
-        "input": 0.3,
-        "output": 0.9,
-        "cache_read": 0.03
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
       }
     },
     {
@@ -147,6 +117,16 @@
       "provider": "mistral",
       "id": "ministral-14b-2512",
       "modelID": "ministral-14b-2512",
+      "cost": {
+        "input": 0.2,
+        "output": 0.2,
+        "cache_read": 0.02
+      }
+    },
+    {
+      "provider": "mistral",
+      "id": "ministral-14b-latest",
+      "modelID": "ministral-14b-latest",
       "cost": {
         "input": 0.2,
         "output": 0.2,
@@ -200,17 +180,7 @@
       "cost": {
         "input": 0.1,
         "output": 0,
-        "cache_read": 0
-      }
-    },
-    {
-      "provider": "mistral",
-      "id": "mistral-large-2512",
-      "modelID": "mistral-large-2512",
-      "cost": {
-        "input": 0.5,
-        "output": 1.5,
-        "cache_read": 0.05
+        "cache_read": 0.01
       }
     },
     {
@@ -225,42 +195,12 @@
     },
     {
       "provider": "mistral",
-      "id": "mistral-large-4-0-8",
-      "modelID": "mistral-large-4-0-8",
-      "cost": {
-        "input": 0.7,
-        "output": 2.1,
-        "cache_read": 0.07
-      }
-    },
-    {
-      "provider": "mistral",
       "id": "mistral-large-latest",
       "modelID": "mistral-large-latest",
       "cost": {
         "input": 0.7,
         "output": 2.1,
         "cache_read": 0.07
-      }
-    },
-    {
-      "provider": "mistral",
-      "id": "mistral-medium-2604",
-      "modelID": "mistral-medium-2604",
-      "cost": {
-        "input": 1.5,
-        "output": 7.5,
-        "cache_read": 0.15
-      }
-    },
-    {
-      "provider": "mistral",
-      "id": "mistral-medium-latest",
-      "modelID": "mistral-medium-latest",
-      "cost": {
-        "input": 1.5,
-        "output": 7.5,
-        "cache_read": 0.15
       }
     },
     {
@@ -285,31 +225,11 @@
     },
     {
       "provider": "mistral",
-      "id": "voxtral-mini-latest",
-      "modelID": "voxtral-mini-latest",
-      "cost": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
-      }
-    },
-    {
-      "provider": "mistral",
-      "id": "voxtral-mini-tts-latest",
-      "modelID": "voxtral-mini-tts-latest",
-      "cost": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
-      }
-    },
-    {
-      "provider": "mistral",
       "id": "voxtral-small-2507",
       "modelID": "voxtral-small-2507",
       "cost": {
         "input": 0.1,
-        "output": 0.4,
+        "output": 0.3,
         "cache_read": 0
       }
     },
@@ -319,7 +239,7 @@
       "modelID": "voxtral-small-latest",
       "cost": {
         "input": 0.1,
-        "output": 0.4,
+        "output": 0.3,
         "cache_read": 0
       }
     },
@@ -344,13 +264,13 @@
       }
     },
     {
-      "provider": "openai",
-      "id": "gpt-5.3-codex-spark",
-      "modelID": "gpt-5.3-codex-spark",
+      "provider": "mistral",
+      "id": "zai-glm-5-4",
+      "modelID": "zai-glm-5-4",
       "cost": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
+        "input": 1.4,
+        "output": 4.4,
+        "cache_read": 0.14
       }
     },
     {
@@ -565,6 +485,26 @@
     },
     {
       "provider": "openai",
+      "id": "gpt-6-astra-healthcare",
+      "modelID": "gpt-6-astra-healthcare",
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      }
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-6-astra-healthcare-fast",
+      "modelID": "gpt-6-astra-healthcare",
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      }
+    },
+    {
+      "provider": "openai",
       "id": "gpt-6-astra-ultrafast",
       "modelID": "gpt-6-astra",
       "cost": {
@@ -665,6 +605,26 @@
     },
     {
       "provider": "openai",
+      "id": "gpt-6.1-sol-healthcare",
+      "modelID": "gpt-6.1-sol-healthcare",
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      }
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-6.1-sol-healthcare-fast",
+      "modelID": "gpt-6.1-sol-healthcare",
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      }
+    },
+    {
+      "provider": "openai",
       "id": "gpt-6.1-sol-ultrafast",
       "modelID": "gpt-6.1-sol",
       "cost": {
@@ -725,6 +685,26 @@
     },
     {
       "provider": "openai",
+      "id": "gpt-6.2-astra-healthcare",
+      "modelID": "gpt-6.2-astra-healthcare",
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      }
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-6.2-astra-healthcare-fast",
+      "modelID": "gpt-6.2-astra-healthcare",
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      }
+    },
+    {
+      "provider": "openai",
       "id": "gpt-6.2-astra-ultrafast",
       "modelID": "gpt-6.2-astra",
       "cost": {
@@ -747,6 +727,26 @@
       "provider": "openai",
       "id": "gpt-6.2-sol-fast",
       "modelID": "gpt-6.2-sol",
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      }
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-6.2-sol-healthcare",
+      "modelID": "gpt-6.2-sol-healthcare",
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cache_read": 0
+      }
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-6.2-sol-healthcare-fast",
+      "modelID": "gpt-6.2-sol-healthcare",
       "cost": {
         "input": 0,
         "output": 0,
