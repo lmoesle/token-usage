@@ -15,7 +15,7 @@ import { CodingAgentTokenUsageAdapter, CodingAgentUsageHandler } from '../src/ad
 import { VibeTokenUsageAdapter } from '../src/adapter/out/vibeTokenUsageAdapter';
 import { CodexTokenUsageAdapter } from '../src/adapter/out/codexTokenUsageAdapter';
 import { JunieTokenUsageAdapter } from '../src/adapter/out/junieTokenUsageAdapter';
-import { collectPriceCandidates, historicalTokenPrices, november3TokenPriceAdditions, pinnedTokenPriceProviders, preRefreshTokenPriceProviders, previousTokenPriceProviders, previousTokenPrices, priceCandidates, refreshedTokenPrices, selectPriceCandidate, sourceModels, unpricedModelIds } from './fixtures/refreshedTokenPrices';
+import { collectPriceCandidates, historicalTokenPrices, november3TokenPriceAdditions, november18TokenPriceProviders, pinnedTokenPriceProviders, preRefreshTokenPriceProviders, previousTokenPriceProviders, previousTokenPrices, priceCandidates, refreshedTokenPrices, selectPriceCandidate, sourceModels, unpricedModelIds } from './fixtures/refreshedTokenPrices';
 
 describe('token usage domain', () => {
     test('creates a local time range for today only', () => {
@@ -251,8 +251,10 @@ describe('token usage use case', () => {
 
 describe('token price config adapter', () => {
     function publishedLocalCost({ provider, id, modelID }: { provider: string; id: string; modelID: string }) {
+        const explicit = sourceModels.find((model) => model.provider === provider && model.id === id);
+        if (explicit || id === modelID) return explicit?.cost;
+
         const published = sourceModels.find((model) => model.provider === provider && model.id === modelID);
-        if (id === modelID) return published?.cost;
 
         const mode = id.slice(modelID.length + 1);
         expect(id.startsWith(`${modelID}-`)).toBe(true);
@@ -298,13 +300,12 @@ describe('token price config adapter', () => {
         ['claude-sonnet-5', 2, 0.2, 10],
         ['deepseek-v4-flash-vision-exp', 0.14, 0.028, 0.28],
         ['deepseek-v4-pro', 1.74, 0.145, 3.48],
-        ['deepseek-v4.1-flash', 0.3, 0.006, 1.2],
         ['gemini-3.5-flash-lite', 0.3, 0.03, 2.5],
         ['gemini-3.6-flash', 0.75, 0.075, 3.75],
         ['gemini-3.7-flash', 0.75, 0.075, 3.75],
         ['gemini-3.8-flash', 0.75, 0.075, 3.75],
         ['glm-5.2', 1.4, 0.26, 4.4],
-        ['glm-5.3', 1.4, 0.26, 4.4],
+        ['glm-5.3', 0.56, 0.104, 1.76],
         ['glm-5.3-flash', 0.15, 0.03, 0.5],
         ['grok-4.5', 2, 0.3, 6],
         ['grok-4.6', 2, 0.5, 6],
@@ -337,27 +338,31 @@ describe('token price config adapter', () => {
     test('covers every published priced model and mode across the complete public catalog', async () => {
         const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
 
-        expect(new Set(sourceModels.map((model) => model.provider)).size).toBe(324);
-        expect(sourceModels).toHaveLength(9981);
-        expect(priceCandidates.size).toBe(4194);
-        expect(refreshedTokenPrices).toHaveLength(4150);
-        expect(historicalTokenPrices).toHaveLength(310);
-        expect(unpricedModelIds).toHaveLength(280);
+        expect(new Set(sourceModels.map((model) => model.provider)).size).toBe(333);
+        expect(sourceModels).toHaveLength(10802);
+        expect(priceCandidates.size).toBe(4223);
+        expect(refreshedTokenPrices).toHaveLength(4007);
+        expect(historicalTokenPrices).toHaveLength(1132);
+        expect(unpricedModelIds).toHaveLength(682);
         expect(Object.keys(previousTokenPriceProviders)).toEqual(previousTokenPrices.map(([id]) => id));
-        const priorIds = [...preRefreshTokenPriceIds, ...november3TokenPriceAdditions.map(([id]) => id)];
+        const november18Ids = Object.keys(november18TokenPriceProviders);
+        const priorIds = [...preRefreshTokenPriceIds, ...november3TokenPriceAdditions.map(([id]) => id), ...november18Ids];
         expect(preRefreshTokenPriceIds).toHaveLength(3957);
         expect(november3TokenPriceAdditions).toHaveLength(75);
-        expect(new Set(priorIds).size).toBe(4032);
+        expect(november18Ids).toHaveLength(428);
+        expect(new Set(priorIds).size).toBe(4460);
         expect(priorIds.filter((id) => !Object.hasOwn(prices, id))).toEqual([]);
         const priorSet = new Set(priorIds);
-        expect(Object.keys(prices).filter((id) => !priorSet.has(id))).toHaveLength(428);
-        expect(Object.keys(prices)).toHaveLength(4460);
+        expect(Object.keys(prices).filter((id) => !priorSet.has(id))).toHaveLength(679);
+        expect(Object.keys(prices)).toHaveLength(5139);
+        const explicitIds = new Set(sourceModels.map(({ provider, id }) => `${provider}/${id}`));
+        expect(explicitIds.size).toBe(sourceModels.length);
         const uncovered: string[] = [];
-        for (const { id, cost, modes } of sourceModels) {
-            for (const [runtimeId, rates] of [
-                [id, cost] as const,
-                ...Object.entries(modes ?? {}).map(([mode, override]) => [`${id}-${mode}`, { ...cost, ...override }] as const)
-            ]) {
+        for (const { provider, id, cost, modes } of sourceModels) {
+            const variants = Object.entries(modes ?? {})
+                .map(([mode, override]) => [`${id}-${mode}`, { ...cost, ...override }] as const)
+                .filter(([variant]) => !explicitIds.has(`${provider}/${variant}`));
+            for (const [runtimeId, rates] of [[id, cost] as const, ...variants]) {
                 if (rates.input !== undefined && rates.output !== undefined && !Object.hasOwn(prices, runtimeId)) {
                     uncovered.push(runtimeId);
                 }
@@ -431,7 +436,7 @@ describe('token price config adapter', () => {
         ['gpt-5.3-chat-latest', 1.75, 0.175, 14],
         ['mistral-large-4', 0.7, 0.07, 2.1],
         ['amazon.nova-pro-v1:0', 0.8, 0.2, 3.2],
-        ['deepseek-chat', 0.1, 0.05, 0.425],
+        ['deepseek-chat', 0.29, 0.29, 1.16],
         ['meta-llama/llama-3.3-70b-instruct', 0.1, 0, 0.32],
         ['qwen/qwen3-32b', 0.08, 0, 0.28],
         ['grok-4-1-fast-reasoning', 0.2, 0, 0.5],
@@ -439,8 +444,7 @@ describe('token price config adapter', () => {
         ['claude-opus-4.8-fast', 10, 1, 50],
         ['ministral-3b-latest', 0.1, 0.01, 0.1],
         ['ministral-8b-latest', 0.15, 0.015, 0.15],
-        ['o4-mini-flex', 0.55, 0.1375, 2.2],
-        ['voxtral-small-latest', 0.1, 0, 0.4]
+        ['o4-mini-flex', 0.55, 0.1375, 2.2]
     ])('loads cross-provider additions and changed published rates for %s', async (model, input, cached, output) => {
         const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
 
@@ -453,7 +457,7 @@ describe('token price config adapter', () => {
         ['gpt-6.1-terra-pro', 1, 0.05, 5],
         ['openai/gpt-6.1-terra-fast', 2, 0.1, 10],
         ['arcee-ai/trinity-large-thinking', 0.25, 0.125, 0.9],
-        ['minimax/minimax-m3.1-flash', 0.15, 0.015, 0.6],
+        ['minimax/minimax-m3.1-flash', 0.135, 0.0135, 0.54],
         ['openai/gpt-terra-latest', 1, 0.05, 5],
         ['openai/o1-pro', 150, 0, 600]
     ])('loads October 27 additions and changed prices for %s', async (model, input, cached, output) => {
@@ -492,77 +496,93 @@ describe('token price config adapter', () => {
         expect(prices[model]).toEqual({ input, cached, output });
     });
 
-    test('cross-checks refreshed V1 models without importing OAuth or unpriced Mistral zeros', async () => {
+    test.each([
+        ['seaglass-alpha-free', 0, 0, 0],
+        ['zai-glm-5-4', 1.4, 0.14, 4.4],
+        ['gpt-6.2-astra-healthcare-fast', 16, 0.8, 80],
+        ['accounts/fireworks/routers/deepseek-v4p1-flash-1017-us-priority', 0.5625, 0.01125, 2.25],
+        ['gemini-4-neon', 3, 0.15, 15],
+        ['gemini-4-argon', 4, 0.2, 20],
+        ['deepseek-v4.1-flash', 0.12, 0.0024, 0.48],
+        ['voxtral-small-latest', 0.1, 0, 0.3]
+    ])('loads December 4 additions and changed rates for %s', async (model, input, cached, output) => {
+        const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
+
+        expect(prices[model]).toEqual({ input, cached, output });
+    });
+
+    test.each([
+        ['jev-1.14', 0.042, 0, 0],
+        ['@cf/moondream/moondream3.1-9B-A2B', 0.3, 0, 1],
+        ['@cf/baai/bge-m3', 0.0118, 0, 0],
+        ['gemini-4-live', 0.75, 0, 4.5],
+        ['gpt-image-2.6-flare', 5, 1.25, 10]
+    ])('loads representable token rates beyond the default public catalog for %s', async (model, input, cached, output) => {
+        const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
+
+        expect(prices[model]).toEqual({ input, cached, output });
+    });
+
+    test('cross-checks refreshed V1 models without importing OAuth zeros', async () => {
         const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
 
         expect(opencodeLegacyModelPrices.records).toBe(76);
         expect(opencodeLegacyModelPrices.models).toHaveLength(opencodeLegacyModelPrices.records);
         expect(new Set(opencodeLegacyModelPrices.models.map((model) => `${model.provider}/${model.id}`)).size).toBe(76);
-        expect(opencodeLegacyModelPrices.models.filter(({ provider }) => provider === 'openai')).toHaveLength(42);
-        expect(opencodeLegacyModelPrices.models.filter(({ provider }) => provider === 'mistral')).toHaveLength(23);
-        expect(opencodeLegacyModelPrices.models.filter(({ provider }) => provider === 'opencode')).toHaveLength(11);
-        const unpriced: string[] = [];
+        expect(opencodeLegacyModelPrices.models.filter(({ provider }) => provider === 'openai')).toHaveLength(49);
+        expect(opencodeLegacyModelPrices.models.filter(({ provider }) => provider === 'mistral')).toHaveLength(17);
+        expect(opencodeLegacyModelPrices.models.filter(({ provider }) => provider === 'opencode')).toHaveLength(10);
+        expect(opencodeLegacyModelPrices.models.filter(({ id, modelID }) => id !== modelID)).toHaveLength(32);
         for (const model of opencodeLegacyModelPrices.models) {
             const published = publishedLocalCost(model);
-            if (model.provider === 'openai' || published?.input === undefined || published.output === undefined) {
+            expect(published).toEqual(expect.objectContaining({ input: expect.any(Number), output: expect.any(Number) }));
+            if (model.provider === 'openai') {
                 expect(model.cost).toEqual({ input: 0, cache_read: 0, output: 0 });
             } else {
                 expect(model.cost).toEqual({ cache_read: 0, ...published });
             }
-            if (published?.input === undefined || published.output === undefined) {
-                unpriced.push(model.id);
-                expect(Object.hasOwn(prices, model.id)).toBe(false);
-            } else {
-                expect(Object.hasOwn(prices, model.id)).toBe(true);
-            }
+            expect(Object.hasOwn(prices, model.id)).toBe(true);
         }
-        expect(unpriced.sort()).toEqual(['voxtral-mini-latest', 'voxtral-mini-tts-latest']);
-        expect(prices['gpt-6.2-astra']).toEqual({ input: 8, cached: 0.4, output: 40 });
-        expect(prices['beam-free']).toEqual({ input: 0, cached: 0, output: 0 });
+        expect(prices['gpt-5.6-sol-flex']).toEqual({ input: 2.5, cached: 0.25, output: 15 });
+        expect(prices['tidepool-alpha-free']).toEqual({ input: 0, cached: 0, output: 0 });
     });
 
-    test('cross-checks explicit local V2 API rates without treating empty OAuth costs as free', async () => {
+    test('cross-checks local V2 chat rates without treating empty OAuth costs as free', async () => {
         const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
 
-        expect(opencodeModelPrices.records).toBe(65);
+        expect(opencodeModelPrices.records).toBe(46);
         expect(opencodeModelPrices.models).toHaveLength(opencodeModelPrices.records);
         expect(new Set(opencodeModelPrices.models.map((model) => `${model.provider}/${model.id}`)).size).toBe(opencodeModelPrices.records);
-        expect(opencodeModelPrices.models.filter(({ provider }) => provider === 'openai')).toHaveLength(34);
-        expect(opencodeModelPrices.models.filter(({ provider }) => provider === 'mistral')).toHaveLength(20);
-        expect(opencodeModelPrices.models.filter(({ provider }) => provider === 'opencode')).toHaveLength(11);
+        expect(opencodeModelPrices.models.filter(({ provider }) => provider === 'openai')).toHaveLength(20);
+        expect(opencodeModelPrices.models.filter(({ provider }) => provider === 'mistral')).toHaveLength(16);
+        expect(opencodeModelPrices.models.filter(({ provider }) => provider === 'opencode')).toHaveLength(10);
         const variants = opencodeModelPrices.models.filter((model) => model.id !== model.modelID);
-        expect(variants).toHaveLength(22);
+        expect(variants).toHaveLength(12);
         expect(variants.map((model) => model.id)).toEqual(expect.arrayContaining([
             'gpt-6-astra-fast', 'gpt-6-astra-ultrafast',
             'gpt-6.1-sol-fast', 'gpt-6.1-sol-ultrafast', 'gpt-6.1-terra-fast',
             'gpt-6.2-astra-fast', 'gpt-6.2-sol-fast'
         ]));
-        const unpricedApiIds: string[] = [];
         for (const model of opencodeModelPrices.models) {
             const published = publishedLocalCost(model);
+            expect(published).toEqual(expect.objectContaining({ input: expect.any(Number), output: expect.any(Number) }));
             if (model.provider === 'openai') {
                 expect(model.cost).toEqual([]);
             } else {
-                expect(published).toBeDefined();
                 expect(model.cost).toEqual([{ cache_read: 0, ...published }]);
-            }
-            if (published?.input === undefined || published.output === undefined) {
-                unpricedApiIds.push(model.id);
-                expect(Object.hasOwn(prices, model.id)).toBe(false);
-                continue;
             }
             const selected = selectPriceCandidate(priceCandidates.get(model.id) ?? [], pinnedTokenPriceProviders[model.id]);
             expect(selected).toBeDefined();
             const [input, cached, output] = selected!.rates;
             expect(prices[model.id]).toEqual({ input, cached, output });
         }
-        expect(unpricedApiIds.sort()).toEqual(['gpt-5.6-cyber', 'gpt-6-cyber']);
         expect(prices['gpt-6.1-sol']).toEqual({ input: 2, cached: 0.1, output: 10 });
         expect(prices['gpt-6.2-sol-fast']).toEqual({ input: 4, cached: 0.2, output: 20 });
     });
 
     test('pins every traceable previous selection without inventing providers for the eight unknown historical IDs', () => {
         expect(Object.keys(preRefreshTokenPriceProviders)).toHaveLength(3650);
+        expect(Object.keys(pinnedTokenPriceProviders)).toHaveLength(4452);
         expect(Object.keys(preRefreshTokenPriceProviders).some((id) => Object.hasOwn(previousTokenPriceProviders, id))).toBe(false);
         expect(preRefreshTokenPriceIds.filter((id) => !Object.hasOwn(pinnedTokenPriceProviders, id))).toEqual([
             'Nemotron-3-Nano-Omni-30B-TEE', 'Qwen/Qwen3-235B-A22B-Thinking-2507-TEE',
@@ -618,10 +638,36 @@ describe('token price config adapter', () => {
         expect(prices[model]).toEqual({ input, cached, output });
     });
 
-    test.each(historicalTokenPrices)('retains historical %s prices', async (model, input, cached, output) => {
+    test('retains all historical prices without switching to available reseller rates', async () => {
         const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
 
-        expect(prices[model]).toEqual({ input, cached, output });
+        for (const [model, input, cached, output] of historicalTokenPrices) {
+            expect({ model, price: prices[model] }).toEqual({ model, price: { input, cached, output } });
+        }
+
+        expect(november18TokenPriceProviders['tencent/Hy4']).toBe('chutes');
+        expect(priceCandidates.get('tencent/Hy4')?.some(({ provider }) => provider === 'chutes')).toBe(false);
+        expect(selectPriceCandidate(priceCandidates.get('tencent/Hy4') ?? [])?.rates).toEqual([0.834, 0.042, 2.501]);
+        expect(prices['tencent/Hy4']).toEqual({ input: 0.525, cached: 0.025, output: 1.5625 });
+    });
+
+    test('updates November 18 additions from their pinned lane', async () => {
+        const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
+
+        expect(november18TokenPriceProviders['openai/gpt-6.2-astra-fast']).toBe('kilo');
+        expect(prices['openai/gpt-6.2-astra-fast']).toEqual({ input: 16, cached: 0.8, output: 80 });
+        expect(november18TokenPriceProviders['gemini-4-carbon']).toBe('opencode');
+        expect(prices['gemini-4-carbon']).toEqual({ input: 4, cached: 0.2, output: 20 });
+    });
+
+    test('uses the published price when a pinned lane reappears in the complete catalog', async () => {
+        const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
+        const model = 'gpt-realtime-2.1';
+
+        expect(pinnedTokenPriceProviders[model]).toBe('openai');
+        expect(priceCandidates.get(model)).toContainEqual({ provider: 'openai', direct: true, rates: [4, 0.4, 24] });
+        expect(historicalTokenPrices.some(([id]) => id === model)).toBe(false);
+        expect(prices[model]).toEqual({ input: 4, cached: 0.4, output: 24 });
     });
 
     test.each([
@@ -646,10 +692,15 @@ describe('token price config adapter', () => {
     test('distinguishes explicit free prices from missing source prices and unknown models', async () => {
         const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
 
-        for (const model of ['exo-free', 'fledge-alpha-free', 'ling-3.1-flash-free']) {
+        for (const model of ['exo-free', 'fledge-alpha-free', 'ling-3.1-flash-free', 'seaglass-alpha-free']) {
             expect(Object.hasOwn(prices, model)).toBe(true);
             expect(prices[model]).toEqual({ input: 0, cached: 0, output: 0 });
         }
+        expect(unpricedModelIds).toEqual(expect.arrayContaining([
+            'voxtral-mini-latest', 'voxtral-mini-tts-latest',
+            'grok-imagine-image-2.0', 'grok-imagine-video-1.5', 'grok-imagine-video-1.5-lite',
+            'text-embedding-005', 'text-multilingual-embedding-002'
+        ]));
         for (const model of [...unpricedModelIds, 'unknown-model']) {
             expect(Object.hasOwn(prices, model)).toBe(false);
         }
@@ -698,10 +749,13 @@ describe('token price config adapter', () => {
         ['gpt-6.1-sol-pro', 2, 0.1, 10],
         ['gpt-6.2-astra-fast', 16, 0.8, 80],
         ['gpt-6.2-sol', 2, 0.1, 10],
+        ['gpt-5.6-sol-flex', 2.5, 0.25, 15],
         ['gemini-3.8-flash', 0.75, 0.075, 3.75],
         ['gpt-6-astra-ultrafast', 60, 6, 300],
         ['gpt-5-flex', 0.625, 0.0625, 5],
         ['mistral-large-4', 0.7, 0.07, 2.1],
+        ['zai-glm-5-4', 1.4, 0.14, 4.4],
+        ['gemini-4-live', 0.75, 0, 4.5],
         ['mistral-small-latest', 0.15, 0.015, 0.6],
         ['mistral-medium-latest', 1.5, 0.15, 7.5],
         ['codestral-latest', 0.3, 0.03, 0.9],

@@ -4,27 +4,39 @@ import previousProviders from './previousTokenPriceProviders.json';
 import retained from './retainedTokenPrices.json';
 import preRefreshProviders from './preRefreshTokenPriceProviders.json';
 import november3 from './november3TokenPriceAdditions.json';
+import november18Providers from './november18TokenPriceProviders.json';
+import december4Retained from './december4RetainedTokenPrices.json';
 
-// https://models.dev/api.json, retrieved 2026-11-18 (324 providers, 9,981 base models).
-// Raw response SHA-256: d386013a3df274d61c0807cd88a75a0060913f4ce5b79736dae6b40480d8a839.
-// modelsDevPrices.json retains only public provider/ID/canonical ID, base costs and mode costs.
-// Sorted by provider then model key; canonical_model_id -> canonical, cost -> cost,
-// experimental.modes[*].cost -> modes[*] (null without cost); keep only input/output/cache_read.
+// Public pricing, retrieved 2026-12-04:
+// https://models.dev/api.json?type=all (329 providers, 9,933 base models)
+// SHA-256: e656d48153b0987c22728eb77fec174d19122061d091d93cd6b8c8febe72e04e.
+// https://models.dev/experimental/v2.0/api.json (331 providers, 10,684 base models)
+// SHA-256: a8c9a6c038c64608708c99a50cb2f5246762b3befba79adba9bc43fbe4f8dfd0.
+// modelsDevPrices.json merges the two by exact provider and model ID (333 providers, 10,802 rows).
+// Use stable V1 for shared rows and its published flat mode costs (null if inherited).
+// Usable common base costs and explicit V2 mode overrides agree. V2 also expresses conditional
+// multipliers; do not infer new flat mode prices from those. No V2-only row declares modes.
+// For V2-only rows use canonical_id and cost.text input.price, input.cache.read and output.price;
+// discard non-token units (e.g. character billing), but keep unpriced rows for explicit ID precedence.
+// Use canonical_model_id for V1; both canonical IDs normalize to canonical. Sort by provider then ID.
+// Opt-in OAuth plan catalogs are not part of the public default V2 response and add no paid token rates.
 // previousTokenPrices.json is the pre-refresh 299-entry config, NOT generated from the new output.
 // retainedTokenPrices.json records carried-forward rates from older snapshots and overrides
 // earlier historical rates when an ID subsequently changed price before losing its source.
-// The entries added on November 18 are taken from the prior runtime JSON at bc13bfb.
 // preRefreshTokenPriceIds.json independently records all 3,957 pre-November IDs.
 // Pre-November runtime JSON SHA-256: 367f39186fdfe04746db3e3fab7d30bf59e8c71aa043a862464dde3e1a29de30.
 // november3TokenPriceAdditions.json independently records the 75 additional November 3 IDs,
 // with their prices from the old runtime JSON and their provider from the exact old selector
-// and minimized source at bc13bfb. The two ID baselines cover all 4,032 prior runtime IDs.
-// Prior runtime JSON SHA-256: 50e414c7765f1c428be277d233cb6818d5a1fe35ea4fac057df0c040c7fc362e.
-// opencodeLegacyModelPrices.json and opencodeModelPrices.json are sanitized November 18
-// captures of V1 `models --refresh --verbose` and V2 `/api/model`, respectively.
-// They retain only provider/model IDs, upstream IDs and observed text costs. Local V1 OAuth
-// zero prices and V2 empty OAuth prices never override public prices. The V1 Voxtral Mini
-// and Voxtral Mini TTS `latest` aliases also showed local zeros but lack public text rates.
+// and minimized source at bc13bfb. Those two ID baselines cover all 4,032 pre-November 18 IDs.
+// november18TokenPriceProviders.json records the 428 November 18 additions and the providers
+// selected by the exact prior selector and minimized source at dabf68e, not by price matching.
+// december4RetainedTokenPrices.json adds the missing last-known rates from the runtime at
+// dabf68e (all 4,460 prior IDs; SHA-256: 9dadb29a8aaec9822f7d1db04b7c21b02b8f059785744f6c1840a5add352d7f2).
+// opencodeLegacyModelPrices.json and opencodeModelPrices.json are sanitized December 4
+// captures of V1 `models --refresh --verbose` and V2 `/api/model` (chat-only by default).
+// They retain only provider/model IDs, upstream IDs and observed text costs (cache.read
+// normalized to cache_read). All captured IDs had published rates; V1 OAuth zeros and V2
+// empty OAuth prices never override those rates. Unpriced media entries are not free token entries.
 // USD/million text tokens; cache_read -> cached (omitted cache_read defaults to zero).
 // Missing input/output is unpriced, not free. Tiers, cache writes and non-text rates are out of scope.
 // Modes use ID-mode, inherit base costs unless overridden; explicit zeros remain zero.
@@ -111,12 +123,13 @@ export const previousTokenPrices = previous as PriceRow[];
 export const previousTokenPriceProviders: Record<string, string> = previousProviders;
 export const preRefreshTokenPriceProviders: Record<string, string> = preRefreshProviders;
 export const november3TokenPriceAdditions = november3 as [string, string, number, number, number][];
+export const november18TokenPriceProviders: Record<string, string> = november18Providers;
 const november3Providers = Object.fromEntries(november3TokenPriceAdditions.map(([id, provider]) => [id, provider]));
 export const pinnedTokenPriceProviders: Record<string, string> = {
-    ...preRefreshTokenPriceProviders, ...previousTokenPriceProviders, ...november3Providers
+    ...preRefreshTokenPriceProviders, ...previousTokenPriceProviders, ...november3Providers, ...november18TokenPriceProviders
 };
 const november3Prices: PriceRow[] = november3TokenPriceAdditions.map(([id, , ...rates]) => [id, ...rates]);
-const previousById = new Map([...previousTokenPrices, ...retained as PriceRow[], ...november3Prices]
+const previousById = new Map([...previousTokenPrices, ...retained as PriceRow[], ...november3Prices, ...december4Retained as PriceRow[]]
     .map((row) => [row[0], row]));
 function rank(candidate: Candidate): number {
     if (candidate.provider === 'opencode') return 0;
