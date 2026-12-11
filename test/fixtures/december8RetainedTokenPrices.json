@@ -1,0 +1,17 @@
+[
+  ["Inferact/Qwen3.8-2.4T-A95B-NVFP4",2,0.2,6],
+  ["OpenUncensored/Inkling-2-Mini-Uncensored-TEE",0.1,0.01,0.4],
+  ["Qwen/Qwen3.6-35B-A3B-FP8",0,0,0],
+  ["TEE/inkling-2-mini-uncensored",0.1,0.01,0.4],
+  ["amazon/nova-premier-v1",2.5,0.625,12.5],
+  ["anthracite-org/magnum-v4-72b",3.174,0,5.29],
+  ["baidu/ernie-5.5-flash-preview:free",0,0,0],
+  ["deepseek-ai/DeepSeek-V4.1-Flash-1017-TEE",0.25,0.025,1.07],
+  ["inclusionai/ling-3.0-tiny:thinking",0.015,0.003,0.045],
+  ["mistralai/mixtral-8x22b-instruct",2.116,0.2116,6.348],
+  ["openai/gpt-3.5-turbo-0613",1,0,2],
+  ["openai/gpt-3.5-turbo-16k",3,0,4],
+  ["openai/gpt-4",30,0,60],
+  ["undi95/remm-slerp-l2-13b",0.529,0,0.7935],
+  ["zai-org/GLM-5.2-TEE-H200",1.05,0.105,3.35]
+]

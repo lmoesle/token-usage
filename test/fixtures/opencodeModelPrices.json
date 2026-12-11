@@ -1,8 +1,32 @@
 {
-  "captured": "2026-12-04",
+  "captured": "2026-12-08",
   "command": "opencode api get /api/model",
-  "records": 46,
+  "records": 48,
   "models": [
+    {
+      "provider": "opencode",
+      "id": "tinsel-alpha-free",
+      "modelID": "tinsel-alpha-free",
+      "cost": [
+        {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      ]
+    },
+    {
+      "provider": "opencode",
+      "id": "subq-savant-1.4-free",
+      "modelID": "subq-savant-1.4-free",
+      "cost": [
+        {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      ]
+    },
     {
       "provider": "opencode",
       "id": "seaglass-alpha-free",
