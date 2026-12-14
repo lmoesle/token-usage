@@ -1,12 +1,24 @@
 {
-  "captured": "2026-12-08",
+  "captured": "2026-12-14",
   "command": "opencode api get /api/model",
-  "records": 48,
+  "records": 49,
   "models": [
     {
+      "provider": "openai",
+      "id": "gpt-6.3-astra",
+      "modelID": "gpt-6.3-astra",
+      "cost": []
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-6.3-astra-fast",
+      "modelID": "gpt-6.3-astra",
+      "cost": []
+    },
+    {
       "provider": "opencode",
-      "id": "tinsel-alpha-free",
-      "modelID": "tinsel-alpha-free",
+      "id": "muse-ember-1.1-free",
+      "modelID": "muse-ember-1.1-free",
       "cost": [
         {
           "input": 0,
@@ -29,8 +41,8 @@
     },
     {
       "provider": "opencode",
-      "id": "seaglass-alpha-free",
-      "modelID": "seaglass-alpha-free",
+      "id": "flint-v1.1-free",
+      "modelID": "flint-v1.1-free",
       "cost": [
         {
           "input": 0,
@@ -136,14 +148,14 @@
       "cost": []
     },
     {
-      "provider": "opencode",
-      "id": "flint-40b-free",
-      "modelID": "flint-40b-free",
+      "provider": "mistral",
+      "id": "deepseek-v4-1-flash-1017",
+      "modelID": "deepseek-v4-1-flash-1017",
       "cost": [
         {
-          "input": 0,
-          "output": 0,
-          "cache_read": 0
+          "input": 0.3,
+          "output": 1.2,
+          "cache_read": 0.007
         }
       ]
     },
@@ -156,18 +168,6 @@
           "input": 0,
           "output": 0,
           "cache_read": 0
-        }
-      ]
-    },
-    {
-      "provider": "mistral",
-      "id": "deepseek-v4-1-flash-1017",
-      "modelID": "deepseek-v4-1-flash-1017",
-      "cost": [
-        {
-          "input": 0.3,
-          "output": 1.2,
-          "cache_read": 0.007
         }
       ]
     },
@@ -185,8 +185,8 @@
     },
     {
       "provider": "mistral",
-      "id": "mistral-large-4",
-      "modelID": "mistral-large-4",
+      "id": "mistral-large-latest",
+      "modelID": "mistral-large-latest",
       "cost": [
         {
           "input": 0.7,
@@ -197,8 +197,8 @@
     },
     {
       "provider": "mistral",
-      "id": "mistral-large-latest",
-      "modelID": "mistral-large-latest",
+      "id": "mistral-large-4",
+      "modelID": "mistral-large-4",
       "cost": [
         {
           "input": 0.7,
@@ -226,16 +226,16 @@
       "cost": []
     },
     {
-      "provider": "opencode",
-      "id": "mimo-v2.6-flash-free",
-      "modelID": "mimo-v2.6-flash-free",
-      "cost": [
-        {
-          "input": 0,
-          "output": 0,
-          "cache_read": 0
-        }
-      ]
+      "provider": "openai",
+      "id": "gpt-6-sol",
+      "modelID": "gpt-6-sol",
+      "cost": []
+    },
+    {
+      "provider": "openai",
+      "id": "gpt-6-sol-fast",
+      "modelID": "gpt-6-sol",
+      "cost": []
     },
     {
       "provider": "openai",
@@ -250,16 +250,16 @@
       "cost": []
     },
     {
-      "provider": "openai",
-      "id": "gpt-6-sol",
-      "modelID": "gpt-6-sol",
-      "cost": []
-    },
-    {
-      "provider": "openai",
-      "id": "gpt-6-sol-fast",
-      "modelID": "gpt-6-sol",
-      "cost": []
+      "provider": "opencode",
+      "id": "mimo-v2.6-flash-free",
+      "modelID": "mimo-v2.6-flash-free",
+      "cost": [
+        {
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      ]
     },
     {
       "provider": "openai",
@@ -353,25 +353,25 @@
     },
     {
       "provider": "mistral",
-      "id": "ministral-8b-latest",
-      "modelID": "ministral-8b-latest",
+      "id": "ministral-14b-2512",
+      "modelID": "ministral-14b-2512",
       "cost": [
         {
-          "input": 0.15,
-          "output": 0.15,
-          "cache_read": 0.015
+          "input": 0.2,
+          "output": 0.2,
+          "cache_read": 0.02
         }
       ]
     },
     {
       "provider": "mistral",
-      "id": "ministral-3b-latest",
-      "modelID": "ministral-3b-latest",
+      "id": "ministral-8b-2512",
+      "modelID": "ministral-8b-2512",
       "cost": [
         {
-          "input": 0.1,
-          "output": 0.1,
-          "cache_read": 0.01
+          "input": 0.15,
+          "output": 0.15,
+          "cache_read": 0.015
         }
       ]
     },
@@ -389,13 +389,13 @@
     },
     {
       "provider": "mistral",
-      "id": "ministral-14b-2512",
-      "modelID": "ministral-14b-2512",
+      "id": "ministral-3b-latest",
+      "modelID": "ministral-3b-latest",
       "cost": [
         {
-          "input": 0.2,
-          "output": 0.2,
-          "cache_read": 0.02
+          "input": 0.1,
+          "output": 0.1,
+          "cache_read": 0.01
         }
       ]
     },
@@ -413,8 +413,8 @@
     },
     {
       "provider": "mistral",
-      "id": "ministral-8b-2512",
-      "modelID": "ministral-8b-2512",
+      "id": "ministral-8b-latest",
+      "modelID": "ministral-8b-latest",
       "cost": [
         {
           "input": 0.15,
@@ -437,8 +437,8 @@
     },
     {
       "provider": "mistral",
-      "id": "voxtral-small-latest",
-      "modelID": "voxtral-small-latest",
+      "id": "voxtral-small-2507",
+      "modelID": "voxtral-small-2507",
       "cost": [
         {
           "input": 0.1,
@@ -449,8 +449,8 @@
     },
     {
       "provider": "mistral",
-      "id": "voxtral-small-2507",
-      "modelID": "voxtral-small-2507",
+      "id": "voxtral-small-latest",
+      "modelID": "voxtral-small-latest",
       "cost": [
         {
           "input": 0.1,
