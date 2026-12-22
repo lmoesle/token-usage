@@ -10,13 +10,15 @@ import december4Providers from './december4TokenPriceProviders.json';
 import december8Retained from './december8RetainedTokenPrices.json';
 import december8Providers from './december8TokenPriceProviders.json';
 import december14Retained from './december14RetainedTokenPrices.json';
+import december14Providers from './december14TokenPriceProviders.json';
+import december21Retained from './december21RetainedTokenPrices.json';
 
-// Public pricing, retrieved 2026-12-14:
-// https://models.dev/api.json?type=all (332 providers, 10,198 base models)
-// SHA-256: e350a351ae2de10e669adff8b282cb7282539b4bf9fec2bf5e9dac5dd0f01429.
-// https://models.dev/experimental/v2.0/api.json (334 providers, 11,221 base models)
-// SHA-256: 89e1a923d88f25e27d4d6c67d8bafb0034204bfd97156698d1a371c0321ba9bf.
-// modelsDevPrices.json merges the two by exact provider and model ID (336 providers, 11,336 rows).
+// Public pricing, retrieved 2026-12-21:
+// https://models.dev/api.json?type=all (332 providers, 10,740 base models)
+// SHA-256: c73ef2d8a5ba54e2b117424b7cf3d271132311da1dba282e80116b2f5d7954c0.
+// https://models.dev/experimental/v2.0/api.json (334 providers, 11,857 base models)
+// SHA-256: 25145758779b971e6bb06de2a20c46a1ebe31e28d7f7301375268d0aad05387c.
+// modelsDevPrices.json merges the two by exact provider and model ID (336 providers, 11,981 rows).
 // Use stable V1 for shared rows and its published flat mode costs (null if inherited).
 // Usable common base costs agree. V2 also expresses conditional overrides and multipliers;
 // do not infer new flat prices from those. No V2-only row declares modes.
@@ -46,9 +48,14 @@ import december14Retained from './december14RetainedTokenPrices.json';
 // december14RetainedTokenPrices.json fills in only unavailable rates not already represented
 // by the earlier historical fixtures, from the runtime at 2acb1e5 (5,243 IDs;
 // SHA-256: c7302fd2ba6f8c2cab5228e50cf02f3e3bfcd2e6226403ba8ac52057bef2022e).
-// opencodeLegacyModelPrices.json and opencodeModelPrices.json are sanitized December 14
-// captures of V1.19.6 `models --refresh --verbose` (85 models) and V2.5.1 `/api/model`
-// (49 chat models; V2 does not support the V1 flags).
+// december14TokenPriceProviders.json pins the 102 December 14 additions to the providers
+// chosen by the exact prior selector and minimized source at bdf66d2, not by price matching.
+// december21RetainedTokenPrices.json fills in only unavailable last-known rates not already
+// represented by the earlier historical fixtures, from the runtime at bdf66d2 (5,345 IDs;
+// SHA-256: 0fd2ebff5db7ffaa9d30d930a09f977036542fb6b5a7c0de6e42bbc5bd30fb4b).
+// opencodeLegacyModelPrices.json and opencodeModelPrices.json are sanitized December 21
+// captures of V1.19.6 `models --refresh --verbose` (86 models) and V2.6.6 `/api/model`
+// (50 chat models; V2 does not support the V1 flags).
 // They retain only provider/model IDs, upstream IDs and observed text costs (cache.read
 // normalized to cache_read). All captured IDs had published rates; V1 OAuth zeros and V2
 // empty OAuth prices never override those rates. Unpriced media entries are not free token entries.
@@ -141,15 +148,16 @@ export const november3TokenPriceAdditions = november3 as [string, string, number
 export const november18TokenPriceProviders: Record<string, string> = november18Providers;
 export const december4TokenPriceProviders: Record<string, string> = december4Providers;
 export const december8TokenPriceProviders: Record<string, string> = december8Providers;
+export const december14TokenPriceProviders: Record<string, string> = december14Providers;
 const november3Providers = Object.fromEntries(november3TokenPriceAdditions.map(([id, provider]) => [id, provider]));
 export const pinnedTokenPriceProviders: Record<string, string> = {
     ...preRefreshTokenPriceProviders, ...previousTokenPriceProviders, ...november3Providers, ...november18TokenPriceProviders,
-    ...december4TokenPriceProviders, ...december8TokenPriceProviders
+    ...december4TokenPriceProviders, ...december8TokenPriceProviders, ...december14TokenPriceProviders
 };
 const november3Prices: PriceRow[] = november3TokenPriceAdditions.map(([id, , ...rates]) => [id, ...rates]);
 const previousById = new Map([
     ...previousTokenPrices, ...retained as PriceRow[], ...november3Prices, ...december4Retained as PriceRow[],
-    ...december8Retained as PriceRow[], ...december14Retained as PriceRow[]
+    ...december8Retained as PriceRow[], ...december14Retained as PriceRow[], ...december21Retained as PriceRow[]
 ].map((row) => [row[0], row]));
 function rank(candidate: Candidate): number {
     if (candidate.provider === 'opencode') return 0;

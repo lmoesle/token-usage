@@ -1,8 +1,32 @@
 {
-  "captured": "2026-12-14",
+  "captured": "2026-12-21",
   "command": "opencode api get /api/model",
-  "records": 49,
+  "records": 50,
   "models": [
+    {
+      "provider": "mistral",
+      "id": "mistral-5-nano",
+      "modelID": "mistral-5-nano",
+      "cost": [
+        {
+          "input": 0.105,
+          "output": 0.3,
+          "cache_read": 0.0125
+        }
+      ]
+    },
+    {
+      "provider": "mistral",
+      "id": "mistral-5-flash",
+      "modelID": "mistral-5-flash",
+      "cost": [
+        {
+          "input": 0.21,
+          "output": 0.6,
+          "cache_read": 0.025
+        }
+      ]
+    },
     {
       "provider": "openai",
       "id": "gpt-6.3-astra",
@@ -59,19 +83,7 @@
         {
           "input": 1.4,
           "output": 4.4,
-          "cache_read": 0.14
-        }
-      ]
-    },
-    {
-      "provider": "opencode",
-      "id": "tidepool-alpha-free",
-      "modelID": "tidepool-alpha-free",
-      "cost": [
-        {
-          "input": 0,
-          "output": 0,
-          "cache_read": 0
+          "cache_read": 0.18
         }
       ]
     },
@@ -443,7 +455,7 @@
         {
           "input": 0.1,
           "output": 0.3,
-          "cache_read": 0
+          "cache_read": 0.01
         }
       ]
     },
@@ -455,7 +467,7 @@
         {
           "input": 0.1,
           "output": 0.3,
-          "cache_read": 0
+          "cache_read": 0.01
         }
       ]
     }
