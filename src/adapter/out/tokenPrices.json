@@ -60,9 +60,9 @@
     "output": 0
   },
   "@cf/daily-co/phonellm-mini-alpha-2": {
-    "input": 0.06,
+    "input": 0.0011,
     "cached": 0,
-    "output": 0.24
+    "output": 0.0011
   },
   "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b": {
     "input": 0.497,
@@ -138,6 +138,11 @@
     "input": 0.484,
     "cached": 0,
     "output": 0.03
+  },
+  "@cf/mistral/mistral-7b-instruct-v0.2-lora": {
+    "input": 0,
+    "cached": 0,
+    "output": 0.0001
   },
   "@cf/mistralai/mistral-small-3.1-24b-instruct": {
     "input": 0.351,
@@ -240,9 +245,9 @@
     "output": 0.33
   },
   "Amazon-FMR/Ergo": {
-    "input": 0.9,
-    "cached": 0.0297,
-    "output": 2.7
+    "input": 0.878,
+    "cached": 0.03,
+    "output": 2.668
   },
   "Amazon-FMR/Ergo-TEE": {
     "input": 0.85,
@@ -1996,7 +2001,7 @@
   },
   "XiaomiMiMo/MiMo-V2.6-Flash-RL": {
     "input": 0.14,
-    "cached": 0.0028,
+    "cached": 0.003,
     "output": 0.28
   },
   "XiaomiMiMo/MiMo-V2.6-Pro": {
@@ -2085,19 +2090,19 @@
     "output": 5
   },
   "abliteration-abliterated-model-large-flash": {
-    "input": 1.25,
-    "cached": 0.125,
-    "output": 2.5
+    "input": 0.625,
+    "cached": 0.0625,
+    "output": 1.25
   },
   "abliteration-abliterated-model-large-flash-v2": {
-    "input": 1.25,
-    "cached": 0.125,
-    "output": 2.5
+    "input": 0.625,
+    "cached": 0.0625,
+    "output": 1.25
   },
   "abliteration-abliterated-model-large-v2": {
-    "input": 3,
-    "cached": 0.3,
-    "output": 5
+    "input": 1.5,
+    "cached": 0.15,
+    "output": 2.5
   },
   "abliteration-ai/abliterated-model": {
     "input": 1,
@@ -2495,9 +2500,9 @@
     "output": 0.25
   },
   "accounts/fireworks/routers/glm-5p3-flash-ultrafast": {
-    "input": 0.15,
-    "cached": 0.03,
-    "output": 0.5
+    "input": 0.375,
+    "cached": 0.075,
+    "output": 1.25
   },
   "accounts/fireworks/routers/glm-5p3-flash-us": {
     "input": 0.225,
@@ -2715,24 +2720,24 @@
     "output": 0
   },
   "aion-labs-aion-3-0": {
-    "input": 3.75,
-    "cached": 0.9375,
-    "output": 7.5
+    "input": 1.875,
+    "cached": 0.46875,
+    "output": 3.75
   },
   "aion-labs-aion-3-0-mini": {
-    "input": 0.875,
-    "cached": 0.225,
-    "output": 1.75
+    "input": 0.4375,
+    "cached": 0.1125,
+    "output": 0.875
   },
   "aion-labs-aion-3-5": {
-    "input": 3.75,
-    "cached": 0.9375,
-    "output": 7.5
+    "input": 1.875,
+    "cached": 0.46875,
+    "output": 3.75
   },
   "aion-labs-aion-3-5-mini": {
-    "input": 0.875,
-    "cached": 0.225,
-    "output": 1.75
+    "input": 0.4375,
+    "cached": 0.1125,
+    "output": 0.875
   },
   "aion-labs/aion-2.0": {
     "input": 0.8,
@@ -3060,9 +3065,9 @@
     "output": 0.47
   },
   "alibaba/qwen3.8-max": {
-    "input": 2,
-    "cached": 0.25,
-    "output": 6
+    "input": 1.7,
+    "cached": 0.2125,
+    "output": 5.1
   },
   "alibaba/qwen3.8-max-0902": {
     "input": 2,
@@ -3884,6 +3889,11 @@
     "cached": 0.2,
     "output": 20
   },
+  "anthropic/claude-opus-5-6": {
+    "input": 4,
+    "cached": 0.2,
+    "output": 20
+  },
   "anthropic/claude-opus-5-fast": {
     "input": 10,
     "cached": 1,
@@ -3898,6 +3908,11 @@
     "input": 8,
     "cached": 0.4,
     "output": 40
+  },
+  "anthropic/claude-opus-5.6": {
+    "input": 4,
+    "cached": 0.2,
+    "output": 20
   },
   "anthropic/claude-opus-latest": {
     "input": 4,
@@ -3969,12 +3984,22 @@
     "cached": 0.1,
     "output": 10
   },
+  "anthropic/claude-sonnet-5-6": {
+    "input": 2,
+    "cached": 0.1,
+    "output": 10
+  },
   "anthropic/claude-sonnet-5.5": {
     "input": 2,
     "cached": 0.1,
     "output": 10
   },
   "anthropic/claude-sonnet-5.5:thinking": {
+    "input": 2,
+    "cached": 0.1,
+    "output": 10
+  },
+  "anthropic/claude-sonnet-5.6": {
     "input": 2,
     "cached": 0.1,
     "output": 10
@@ -4544,6 +4569,11 @@
     "cached": 0.2,
     "output": 20
   },
+  "aws-bedrock/claude-opus-5-6": {
+    "input": 4,
+    "cached": 0.2,
+    "output": 20
+  },
   "aws-bedrock/claude-sonnet-4-5": {
     "input": 3,
     "cached": 0.3,
@@ -4565,6 +4595,11 @@
     "output": 10
   },
   "aws-bedrock/claude-sonnet-5-5": {
+    "input": 2,
+    "cached": 0.1,
+    "output": 10
+  },
+  "aws-bedrock/claude-sonnet-5-6": {
     "input": 2,
     "cached": 0.1,
     "output": 10
@@ -4744,12 +4779,22 @@
     "cached": 0.2,
     "output": 20
   },
+  "azure-anthropic/claude-opus-5-6": {
+    "input": 4,
+    "cached": 0.2,
+    "output": 20
+  },
   "azure-anthropic/claude-sonnet-5": {
     "input": 2,
     "cached": 0.2,
     "output": 10
   },
   "azure-anthropic/claude-sonnet-5-5": {
+    "input": 2,
+    "cached": 0.1,
+    "output": 10
+  },
+  "azure-anthropic/claude-sonnet-5-6": {
     "input": 2,
     "cached": 0.1,
     "output": 10
@@ -6184,6 +6229,26 @@
     "cached": 0.22,
     "output": 22
   },
+  "claude-opus-5-6": {
+    "input": 4,
+    "cached": 0.2,
+    "output": 20
+  },
+  "claude-opus-5-6@default": {
+    "input": 4,
+    "cached": 0.2,
+    "output": 20
+  },
+  "claude-opus-5-6@default-fast": {
+    "input": 8,
+    "cached": 0.4,
+    "output": 40
+  },
+  "claude-opus-5-6@eu": {
+    "input": 4.4,
+    "cached": 0.22,
+    "output": 22
+  },
   "claude-opus-5-fast": {
     "input": 10,
     "cached": 1,
@@ -6203,6 +6268,11 @@
     "input": 8,
     "cached": 0.4,
     "output": 40
+  },
+  "claude-opus-5.6": {
+    "input": 4,
+    "cached": 0.2,
+    "output": 20
   },
   "claude-opus-5@apac": {
     "input": 5.5,
@@ -6374,10 +6444,30 @@
     "cached": 0.11,
     "output": 11
   },
+  "claude-sonnet-5-6": {
+    "input": 2,
+    "cached": 0.1,
+    "output": 10
+  },
+  "claude-sonnet-5-6@default": {
+    "input": 2,
+    "cached": 0.1,
+    "output": 10
+  },
+  "claude-sonnet-5-6@eu": {
+    "input": 2.2,
+    "cached": 0.11,
+    "output": 11
+  },
   "claude-sonnet-5.5": {
     "input": 2.186,
     "cached": 0.109,
     "output": 10.927
+  },
+  "claude-sonnet-5.6": {
+    "input": 2,
+    "cached": 0.1,
+    "output": 10
   },
   "claude-sonnet-5@apac": {
     "input": 2.2,
@@ -6717,6 +6807,11 @@
   "codestral-embed": {
     "input": 0.15,
     "cached": 0,
+    "output": 0
+  },
+  "codestral-embed-2505": {
+    "input": 0.15,
+    "cached": 0.015,
     "output": 0
   },
   "codestral-latest": {
@@ -8555,9 +8650,9 @@
     "output": 6
   },
   "deepseek-v4-1-flash-1017-uncensored": {
-    "input": 0.33,
-    "cached": 0.00825,
-    "output": 1.32
+    "input": 0.165,
+    "cached": 0.004125,
+    "output": 0.66
   },
   "deepseek-v4-1-flash-1214": {
     "input": 0.3,
@@ -8600,9 +8695,9 @@
     "output": 1.2
   },
   "deepseek-v4-1-flash-uncensored": {
-    "input": 0.33,
-    "cached": 0.00825,
-    "output": 1.32
+    "input": 0.165,
+    "cached": 0.004125,
+    "output": 0.66
   },
   "deepseek-v4-flash": {
     "input": 0.14,
@@ -9209,6 +9304,11 @@
     "cached": 0,
     "output": 0
   },
+  "deepseek/deepseek-v4.1-flash-1214-ultrafast": {
+    "input": 0.375,
+    "cached": 0.0075,
+    "output": 1.5
+  },
   "deepseek/deepseek-v4.1-flash-1214-uncensored": {
     "input": 0.165,
     "cached": 0.011,
@@ -9535,9 +9635,9 @@
     "output": 0.53966
   },
   "dphn/Dolphin-Mistral-24B-Venice-Edition": {
-    "input": 0.2,
+    "input": 0.1,
     "cached": 0,
-    "output": 0.9
+    "output": 0.45
   },
   "dsv4": {
     "input": 0.04,
@@ -9909,6 +10009,11 @@
     "cached": 0,
     "output": 1.25
   },
+  "ernie-5-5-flash-preview": {
+    "input": 0.21,
+    "cached": 0.021,
+    "output": 0.8475
+  },
   "ernie-5.0-thinking-preview": {
     "input": 1,
     "cached": 0.5,
@@ -9928,6 +10033,11 @@
     "input": 0.28,
     "cached": 0.028,
     "output": 1.13
+  },
+  "ernie-light-dt-1-0": {
+    "input": 0.8475,
+    "cached": 0.08475,
+    "output": 2.955
   },
   "essentialai/Rnj-1-Instruct": {
     "input": 0.15,
@@ -10955,14 +11065,14 @@
     "output": 12
   },
   "gemini-robotics-er-2-preview": {
-    "input": 1,
-    "cached": 0.1,
-    "output": 5
+    "input": 2,
+    "cached": 0.2,
+    "output": 10
   },
   "gemini-robotics-er-2-streaming-preview": {
-    "input": 1,
+    "input": 2,
     "cached": 0,
-    "output": 5
+    "output": 10
   },
   "gemini-transcribe-1": {
     "input": 1.25,
@@ -11314,6 +11424,11 @@
     "cached": 0,
     "output": 0
   },
+  "glm-4-6v-flashx": {
+    "input": 0.04,
+    "cached": 0.036,
+    "output": 0.4
+  },
   "glm-4-7-flash": {
     "input": 0,
     "cached": 0,
@@ -11446,7 +11561,7 @@
   },
   "glm-5-2": {
     "input": 1.4,
-    "cached": 1.4,
+    "cached": 0,
     "output": 4.4
   },
   "glm-5-2-260617": {
@@ -11461,7 +11576,7 @@
   },
   "glm-5-3-flash": {
     "input": 0.075,
-    "cached": 0.075,
+    "cached": 0,
     "output": 0.25
   },
   "glm-5-3-flash-260828": {
@@ -11470,9 +11585,9 @@
     "output": 0.41563
   },
   "glm-5-3-flash-uncensored": {
-    "input": 0.165,
-    "cached": 0.033,
-    "output": 0.55
+    "input": 0.0825,
+    "cached": 0.0165,
+    "output": 0.275
   },
   "glm-5-4": {
     "input": 1.4,
@@ -12575,9 +12690,9 @@
     "output": 0.117
   },
   "google/gemma-4-26b-a4b-it:thinking": {
-    "input": 0.05625,
-    "cached": 0.028125,
-    "output": 0.16875
+    "input": 0.075,
+    "cached": 0.0375,
+    "output": 0.225
   },
   "google/gemma-4-31B-it": {
     "input": 0.280375,
@@ -15099,10 +15214,20 @@
     "cached": 0,
     "output": 0
   },
+  "k3.2-flash": {
+    "input": 0,
+    "cached": 0,
+    "output": 0
+  },
   "kat-coder-pro": {
     "input": 0.3,
     "cached": 0,
     "output": 1.2
+  },
+  "kat-coder-v2.5-dev": {
+    "input": 0,
+    "cached": 0,
+    "output": 0
   },
   "kilo-auto/balanced": {
     "input": 0.325,
@@ -16180,9 +16305,9 @@
     "output": 0.72
   },
   "meta-llama/llama-3.1-8b-instruct": {
-    "input": 0.22,
+    "input": 0.05,
     "cached": 0.025,
-    "output": 0.22
+    "output": 0.08
   },
   "meta-llama/llama-3.2-1b-instruct": {
     "input": 0.027,
@@ -16200,14 +16325,14 @@
     "output": 0.33
   },
   "meta-llama/llama-3.3-70b-instruct": {
-    "input": 0.72,
+    "input": 0.59,
     "cached": 0.295,
-    "output": 0.72
+    "output": 0.79
   },
   "meta-llama/llama-4-maverick": {
-    "input": 0.24,
+    "input": 0.35,
     "cached": 0.17,
-    "output": 0.97
+    "output": 1
   },
   "meta-llama/llama-4-maverick-17b-128e-instruct-fp8": {
     "input": 0.27,
@@ -16215,9 +16340,9 @@
     "output": 0.85
   },
   "meta-llama/llama-4-scout": {
-    "input": 0.17,
+    "input": 0.1,
     "cached": 0,
-    "output": 0.66
+    "output": 0.3
   },
   "meta-llama/llama-4-scout-17b-16e-instruct": {
     "input": 0.18,
@@ -17336,7 +17461,7 @@
   },
   "mistral-small-4": {
     "input": 0.188,
-    "cached": 0.188,
+    "cached": 0,
     "output": 0.75
   },
   "mistral-small-4-119b": {
@@ -18274,6 +18399,11 @@
     "cached": 0.2,
     "output": 20
   },
+  "moonshotai/kimi-k3.1-pro:tee": {
+    "input": 4,
+    "cached": 0.4,
+    "output": 20
+  },
   "moonshotai/kimi-k3:tee": {
     "input": 1.85,
     "cached": 0.140045,
@@ -18464,6 +18594,11 @@
     "cached": 0,
     "output": 0
   },
+  "munito/deepseek-v4.1-flash-1017-abliterated": {
+    "input": 0.3,
+    "cached": 0.02,
+    "output": 1
+  },
   "muse-ember": {
     "input": 0.1,
     "cached": 0.004,
@@ -18503,6 +18638,11 @@
     "input": 0.3,
     "cached": 0.04,
     "output": 1.2
+  },
+  "muse-glimmer-1-5-30b": {
+    "input": 0.15,
+    "cached": 0.012,
+    "output": 0.6
   },
   "muse-glimmer-1.5": {
     "input": 0.3,
@@ -19104,6 +19244,16 @@
     "cached": 0,
     "output": 0.24
   },
+  "nova-lite-1-0": {
+    "input": 0.069,
+    "cached": 0.018,
+    "output": 0.28
+  },
+  "nova-lite-2": {
+    "input": 0.36,
+    "cached": 0.1,
+    "output": 3
+  },
   "nova-lite-v1": {
     "input": 0.066,
     "cached": 0,
@@ -19114,6 +19264,11 @@
     "cached": 0,
     "output": 0.14
   },
+  "nova-micro-1-0": {
+    "input": 0.04,
+    "cached": 0.011,
+    "output": 0.16
+  },
   "nova-micro-v1": {
     "input": 0.039,
     "cached": 0,
@@ -19123,6 +19278,11 @@
     "input": 0.8,
     "cached": 0,
     "output": 3.2
+  },
+  "nova-pro-1-0": {
+    "input": 0.9,
+    "cached": 0.25,
+    "output": 3.6
   },
   "nova-pro-v1": {
     "input": 0.882,
@@ -20045,9 +20205,9 @@
     "output": 0.48
   },
   "obliteratus-kimi-k3-1-pro": {
-    "input": 2,
-    "cached": 0.2,
-    "output": 10
+    "input": 1,
+    "cached": 0.1,
+    "output": 5
   },
   "obliteratus/kimi-k3.1-pro-obliterated": {
     "input": 2,
@@ -20055,9 +20215,9 @@
     "output": 10
   },
   "olafangensan-glm-4.7-flash-heretic": {
-    "input": 0.07,
-    "cached": 0.035,
-    "output": 0.4
+    "input": 0.035,
+    "cached": 0.0175,
+    "output": 0.2
   },
   "olala-v1.0-translate": {
     "input": 0,
@@ -20886,7 +21046,7 @@
   },
   "openai/gpt-5.5": {
     "input": 5,
-    "cached": 0,
+    "cached": 0.5,
     "output": 30
   },
   "openai/gpt-5.5-fast": {
@@ -21395,8 +21555,8 @@
     "output": 0.5
   },
   "orca/orcacyber-k3.1-pro": {
-    "input": 2,
-    "cached": 0.35,
+    "input": 2.5,
+    "cached": 0.5,
     "output": 5
   },
   "orca/orcacyber-ling-3.2-flash": {
@@ -21784,6 +21944,11 @@
     "cached": 0,
     "output": 0.5
   },
+  "phonellm-mini-alpha-2": {
+    "input": 0.0011,
+    "cached": 0,
+    "output": 0.0011
+  },
   "pixtral-12b": {
     "input": 0.15,
     "cached": 0,
@@ -21894,6 +22059,56 @@
     "cached": 0.05,
     "output": 1.5
   },
+  "prime-intellect/deepseek-v4.1-flash-1017": {
+    "input": 0.04368,
+    "cached": 0.0024,
+    "output": 0.7
+  },
+  "prime-intellect/deepseek-v4.1-flash-1214": {
+    "input": 0.12,
+    "cached": 0.0024,
+    "output": 0.48
+  },
+  "prime-intellect/deepseek-v4.1-flash-latest": {
+    "input": 0.12,
+    "cached": 0.0024,
+    "output": 0.48
+  },
+  "prime-intellect/gemma-4-26b-a4b-it": {
+    "input": 0.1,
+    "cached": 0.05,
+    "output": 0.36
+  },
+  "prime-intellect/gemma-4-31b-it": {
+    "input": 0.2,
+    "cached": 0.1,
+    "output": 0.335
+  },
+  "prime-intellect/glm-5.4": {
+    "input": 1.2,
+    "cached": 0.22,
+    "output": 4
+  },
+  "prime-intellect/gpt-oss-120b": {
+    "input": 0.35,
+    "cached": 0.315,
+    "output": 0.75
+  },
+  "prime-intellect/gpt-oss-20b": {
+    "input": 0.2,
+    "cached": 0.18,
+    "output": 0.3
+  },
+  "prime-intellect/inkling-2-mini": {
+    "input": 0.06,
+    "cached": 0.012,
+    "output": 0.24
+  },
+  "prime-intellect/inkling-2-small": {
+    "input": 0.15,
+    "cached": 0.03,
+    "output": 0.5
+  },
   "prime-intellect/intellect-4": {
     "input": 0.1,
     "cached": 0.01,
@@ -21903,6 +22118,26 @@
     "input": 0,
     "cached": 0,
     "output": 0
+  },
+  "prime-intellect/qwen3.5-9b": {
+    "input": 0.085,
+    "cached": 0.0765,
+    "output": 0.125
+  },
+  "prime-intellect/qwen3.6-35b-a3b": {
+    "input": 0.12,
+    "cached": 0.108,
+    "output": 0.9
+  },
+  "prime-intellect/qwen3.8-27b": {
+    "input": 0.24,
+    "cached": 0.05,
+    "output": 2.2
+  },
+  "prime-intellect/qwen4-35b-a3b": {
+    "input": 0.06,
+    "cached": 0.003,
+    "output": 0.36
   },
   "prism": {
     "input": 2.2,
@@ -22020,9 +22255,9 @@
     "output": 6
   },
   "qwen-3-8-27b": {
-    "input": 0.45,
+    "input": 0.225,
     "cached": 0,
-    "output": 3.2
+    "output": 1.6
   },
   "qwen-3-8-flash": {
     "input": 0.14,
@@ -22058,6 +22293,11 @@
     "input": 1.875,
     "cached": 0.09375,
     "output": 5.625
+  },
+  "qwen-audio-3-1-understanding": {
+    "input": 1.06,
+    "cached": 0,
+    "output": 0.48
   },
   "qwen-audio-3.1-asr-flash": {
     "input": 0.15,
@@ -23051,22 +23291,22 @@
   },
   "qwen3-5-122b-a10b": {
     "input": 0.17,
-    "cached": 0.17,
+    "cached": 0,
     "output": 1.35
   },
   "qwen3-5-27b": {
     "input": 0.13,
-    "cached": 0.13,
+    "cached": 0,
     "output": 1
   },
   "qwen3-5-35b-a3b": {
     "input": 0.057,
-    "cached": 0.057,
+    "cached": 0,
     "output": 0.459
   },
   "qwen3-5-397b-a17b": {
     "input": 0.25,
-    "cached": 0.25,
+    "cached": 0,
     "output": 1.5
   },
   "qwen3-5-4b": {
@@ -23081,27 +23321,27 @@
   },
   "qwen3-5-flash": {
     "input": 0.09,
-    "cached": 0.09,
+    "cached": 0,
     "output": 0.368
   },
   "qwen3-5-omni-flash": {
     "input": 0.4,
-    "cached": 0.4,
+    "cached": 0,
     "output": 2.2
   },
   "qwen3-5-omni-plus": {
     "input": 1.4,
-    "cached": 1.4,
+    "cached": 0,
     "output": 8.3
   },
   "qwen3-5-plus": {
     "input": 0.36,
-    "cached": 0.36,
+    "cached": 0,
     "output": 2.21
   },
   "qwen3-6-27b": {
     "input": 0.5,
-    "cached": 0.5,
+    "cached": 0,
     "output": 3
   },
   "qwen3-6-35b": {
@@ -23116,12 +23356,12 @@
   },
   "qwen3-6-flash": {
     "input": 0.25,
-    "cached": 0.25,
+    "cached": 0,
     "output": 1.5
   },
   "qwen3-6-plus": {
     "input": 0.5,
-    "cached": 0.5,
+    "cached": 0,
     "output": 3
   },
   "qwen3-7-flash": {
@@ -23535,9 +23775,9 @@
     "output": 0.725725
   },
   "qwen3.8-27b-tee": {
-    "input": 0.31724,
-    "cached": 0.031724,
-    "output": 2.3793
+    "input": 0.19469472,
+    "cached": 0.019469472,
+    "output": 1.4602104
   },
   "qwen3.8-27b-uncensored": {
     "input": 0.05,
@@ -24759,6 +24999,11 @@
     "cached": 0,
     "output": 0
   },
+  "stepaudio-2-5-chat": {
+    "input": 1.5,
+    "cached": 0.3,
+    "output": 3.5
+  },
   "stepaudio-2.5-chat": {
     "input": 1.9463,
     "cached": 0.44915,
@@ -24875,6 +25120,11 @@
     "output": 0
   },
   "subquadratic/subq-savant-1.4": {
+    "input": 0.05,
+    "cached": 0.005,
+    "output": 0.25
+  },
+  "subquadratic/subq-savant-1.5": {
     "input": 0.05,
     "cached": 0.005,
     "output": 0.25
@@ -25223,6 +25473,11 @@
     "input": 0.5,
     "cached": 0.125,
     "output": 2.8
+  },
+  "ternary-bonsai-2.5-27b": {
+    "input": 0,
+    "cached": 0,
+    "output": 0
   },
   "text-embedding-005": {
     "input": 0.025,
@@ -25804,6 +26059,11 @@
     "cached": 0,
     "output": 0
   },
+  "unlimited-svg": {
+    "input": 0.3,
+    "cached": 0,
+    "output": 1.2
+  },
   "unsloth/Mistral-Nemo-Instruct-2407-TEE": {
     "input": 0.0245,
     "cached": 0.0024499999999999995,
@@ -26210,14 +26470,14 @@
     "output": 1.8
   },
   "venice-uncensored-1-2": {
-    "input": 0.2,
+    "input": 0.1,
     "cached": 0,
-    "output": 0.9
+    "output": 0.45
   },
   "venice-uncensored-role-play": {
-    "input": 0.5,
+    "input": 0.25,
     "cached": 0,
-    "output": 2
+    "output": 1
   },
   "vertex-anthropic/claude-fable-5-1": {
     "input": 10,
@@ -26259,6 +26519,11 @@
     "cached": 0.2,
     "output": 20
   },
+  "vertex-anthropic/claude-opus-5-6": {
+    "input": 4,
+    "cached": 0.2,
+    "output": 20
+  },
   "vertex-anthropic/claude-sonnet-4-5": {
     "input": 3,
     "cached": 0.3,
@@ -26275,6 +26540,11 @@
     "output": 10
   },
   "vertex-anthropic/claude-sonnet-5-5": {
+    "input": 2,
+    "cached": 0.1,
+    "output": 10
+  },
+  "vertex-anthropic/claude-sonnet-5-6": {
     "input": 2,
     "cached": 0.1,
     "output": 10
@@ -26550,9 +26820,9 @@
     "output": 0.56
   },
   "volcengine/doubao-seed-2.0-pro": {
-    "input": 0.67,
-    "cached": 0.14,
-    "output": 3.36
+    "input": 0.48,
+    "cached": 0.096,
+    "output": 2.4
   },
   "volcengine/doubao-seed-2.1-pro": {
     "input": 0.7072,
@@ -27399,6 +27669,11 @@
     "cached": 0,
     "output": 0
   },
+  "z-ai/glm-5.3:tee": {
+    "input": 1.8,
+    "cached": 0.45,
+    "output": 5.75
+  },
   "z-ai/glm-5.3:thinking": {
     "input": 0.6,
     "cached": 0.2,
@@ -28030,9 +28305,9 @@
     "output": 1.908
   },
   "~deepseek-v4-flash-latest": {
-    "input": 0.06,
-    "cached": 0.015,
-    "output": 0.18
+    "input": 0.14,
+    "cached": 0.0042,
+    "output": 0.42
   },
   "~deepseek/deepseek-flash-latest": {
     "input": 0.25,
@@ -28155,9 +28430,9 @@
     "output": 6
   },
   "~kimi-latest": {
-    "input": 2.85,
-    "cached": 0.285,
-    "output": 14.25
+    "input": 4.4,
+    "cached": 0.22,
+    "output": 22
   },
   "~kimi-pro-latest": {
     "input": 1.837,
@@ -28188,6 +28463,11 @@
     "input": 2,
     "cached": 0.2,
     "output": 10
+  },
+  "~moonshotai/kimi-pro-latest:tee": {
+    "input": 4,
+    "cached": 0.4,
+    "output": 20
   },
   "~openai/gpt-astra-latest": {
     "input": 8,
@@ -28263,5 +28543,10 @@
     "input": 1.4,
     "cached": 0.26,
     "output": 4.4
+  },
+  "~z-ai/glm-latest:tee": {
+    "input": 1.8,
+    "cached": 0.45,
+    "output": 5.75
   }
 }
