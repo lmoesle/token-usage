@@ -1,7 +1,7 @@
 {
-  "captured": "2026-12-14",
+  "captured": "2026-12-21",
   "command": "npx -y opencode-ai@1.19.6 models --refresh --verbose",
-  "records": 85,
+  "records": 86,
   "models": [
     {
       "provider": "opencode",
@@ -104,16 +104,6 @@
       }
     },
     {
-      "provider": "opencode",
-      "id": "tidepool-alpha-free",
-      "modelID": "tidepool-alpha-free",
-      "cost": {
-        "input": 0,
-        "output": 0,
-        "cache_read": 0
-      }
-    },
-    {
       "provider": "mistral",
       "id": "deepseek-v4-1-flash-1017",
       "modelID": "deepseek-v4-1-flash-1017",
@@ -185,6 +175,26 @@
     },
     {
       "provider": "mistral",
+      "id": "mistral-5-flash",
+      "modelID": "mistral-5-flash",
+      "cost": {
+        "input": 0.21,
+        "output": 0.6,
+        "cache_read": 0.025
+      }
+    },
+    {
+      "provider": "mistral",
+      "id": "mistral-5-nano",
+      "modelID": "mistral-5-nano",
+      "cost": {
+        "input": 0.105,
+        "output": 0.3,
+        "cache_read": 0.0125
+      }
+    },
+    {
+      "provider": "mistral",
       "id": "mistral-embed",
       "modelID": "mistral-embed",
       "cost": {
@@ -240,7 +250,7 @@
       "cost": {
         "input": 0.1,
         "output": 0.3,
-        "cache_read": 0
+        "cache_read": 0.01
       }
     },
     {
@@ -250,7 +260,7 @@
       "cost": {
         "input": 0.1,
         "output": 0.3,
-        "cache_read": 0
+        "cache_read": 0.01
       }
     },
     {
@@ -280,7 +290,7 @@
       "cost": {
         "input": 1.4,
         "output": 4.4,
-        "cache_read": 0.14
+        "cache_read": 0.18
       }
     },
     {
