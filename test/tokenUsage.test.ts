@@ -15,7 +15,7 @@ import { CodingAgentTokenUsageAdapter, CodingAgentUsageHandler } from '../src/ad
 import { VibeTokenUsageAdapter } from '../src/adapter/out/vibeTokenUsageAdapter';
 import { CodexTokenUsageAdapter } from '../src/adapter/out/codexTokenUsageAdapter';
 import { JunieTokenUsageAdapter } from '../src/adapter/out/junieTokenUsageAdapter';
-import { collectPriceCandidates, december4TokenPriceProviders, december8TokenPriceProviders, december14TokenPriceProviders, december21TokenPriceProviders, historicalTokenPrices, november3TokenPriceAdditions, november18TokenPriceProviders, pinnedTokenPriceProviders, preRefreshTokenPriceProviders, previousTokenPriceProviders, previousTokenPrices, priceCandidates, refreshedTokenPrices, selectPriceCandidate, sourceModels, unpricedModelIds } from './fixtures/refreshedTokenPrices';
+import { collectPriceCandidates, december4TokenPriceProviders, december8TokenPriceProviders, december14TokenPriceProviders, december21TokenPriceProviders, december22TokenPriceProviders, historicalTokenPrices, november3TokenPriceAdditions, november18TokenPriceProviders, pinnedTokenPriceProviders, preRefreshTokenPriceProviders, previousTokenPriceProviders, previousTokenPrices, priceCandidates, refreshedTokenPrices, selectPriceCandidate, sourceModels, unpricedModelIds } from './fixtures/refreshedTokenPrices';
 
 describe('token usage domain', () => {
     test('creates a local time range for today only', () => {
@@ -339,20 +339,21 @@ describe('token price config adapter', () => {
         const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
 
         expect(new Set(sourceModels.map((model) => model.provider)).size).toBe(336);
-        expect(sourceModels).toHaveLength(12130);
-        expect(priceCandidates.size).toBe(4615);
-        expect(refreshedTokenPrices).toHaveLength(4363);
-        expect(historicalTokenPrices).toHaveLength(1347);
-        expect(unpricedModelIds).toHaveLength(788);
+        expect(sourceModels).toHaveLength(12161);
+        expect(priceCandidates.size).toBe(4639);
+        expect(refreshedTokenPrices).toHaveLength(4375);
+        expect(historicalTokenPrices).toHaveLength(1378);
+        expect(unpricedModelIds).toHaveLength(793);
         expect(Object.keys(previousTokenPriceProviders)).toEqual(previousTokenPrices.map(([id]) => id));
         const november18Ids = Object.keys(november18TokenPriceProviders);
         const december4Ids = Object.keys(december4TokenPriceProviders);
         const december8Ids = Object.keys(december8TokenPriceProviders);
         const december14Ids = Object.keys(december14TokenPriceProviders);
         const december21Ids = Object.keys(december21TokenPriceProviders);
+        const december22Ids = Object.keys(december22TokenPriceProviders);
         const priorIds = [
             ...preRefreshTokenPriceIds, ...november3TokenPriceAdditions.map(([id]) => id), ...november18Ids,
-            ...december4Ids, ...december8Ids, ...december14Ids, ...december21Ids
+            ...december4Ids, ...december8Ids, ...december14Ids, ...december21Ids, ...december22Ids
         ];
         expect(preRefreshTokenPriceIds).toHaveLength(3957);
         expect(november3TokenPriceAdditions).toHaveLength(75);
@@ -361,11 +362,12 @@ describe('token price config adapter', () => {
         expect(december8Ids).toHaveLength(104);
         expect(december14Ids).toHaveLength(102);
         expect(december21Ids).toHaveLength(308);
+        expect(december22Ids).toHaveLength(57);
         const priorSet = new Set(priorIds);
-        expect(priorSet.size).toBe(5653);
+        expect(priorSet.size).toBe(5710);
         expect(priorIds.filter((id) => !Object.hasOwn(prices, id))).toEqual([]);
-        expect(Object.keys(prices).filter((id) => !priorSet.has(id))).toHaveLength(57);
-        expect(Object.keys(prices)).toHaveLength(5710);
+        expect(Object.keys(prices).filter((id) => !priorSet.has(id))).toHaveLength(43);
+        expect(Object.keys(prices)).toHaveLength(5753);
         const explicitIds = new Set(sourceModels.map(({ provider, id }) => `${provider}/${id}`));
         expect(explicitIds.size).toBe(sourceModels.length);
         const uncovered: string[] = [];
@@ -425,6 +427,15 @@ describe('token price config adapter', () => {
 
         expect(sourceIds.has('example-fast')).toBe(true);
         expect(candidatesById.has('example-fast')).toBe(false);
+    });
+
+    test('ignores V2 character billing while keeping token rates from a separate provider', async () => {
+        const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
+        const id = 'text-multilingual-embedding-002';
+
+        expect(sourceModels.find((model) => model.provider === 'google-vertex' && model.id === id)?.cost).toEqual({ output: 0 });
+        expect(priceCandidates.get(id)?.map(({ provider }) => provider)).toEqual(['concentrate']);
+        expect(prices[id]).toEqual({ input: 0.025, cached: 0, output: 0 });
     });
 
     test('recognizes Amazon Bedrock as the direct provider for the amazon publisher namespace', () => {
@@ -599,10 +610,24 @@ describe('token price config adapter', () => {
         expect(prices[model]).toEqual({ input, cached, output });
     });
 
+    test.each([
+        ['Motif-Technologies/Motif-3', 0.3, 0.06, 1.2],
+        ['arrow-2.5-telos', 6, 0.6, 30],
+        ['global.anthropic.claude-opus-5-6', 4, 0.2, 20],
+        ['kimi-k3.2-flash', 0.3, 0.006, 1.2],
+        ['@cf/daily-co/phonellm-mini-alpha-2', 0.06, 0, 0.24],
+        ['MiniMax/MiniMax-M3', 0.62574, 0.125148, 2.502961],
+        ['infer/grok-4.7:low-cost', 0.48, 0.12, 1.42]
+    ])('loads December 23 additions and changed rates for %s', async (model, input, cached, output) => {
+        const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
+
+        expect(prices[model]).toEqual({ input, cached, output });
+    });
+
     test('cross-checks refreshed V1 models without importing OAuth zeros', async () => {
         const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
 
-        expect(opencodeLegacyModelPrices.captured).toBe('2026-12-22');
+        expect(opencodeLegacyModelPrices.captured).toBe('2026-12-23');
         expect(opencodeLegacyModelPrices.records).toBe(86);
         expect(opencodeLegacyModelPrices.models).toHaveLength(opencodeLegacyModelPrices.records);
         expect(new Set(opencodeLegacyModelPrices.models.map((model) => `${model.provider}/${model.id}`)).size).toBe(opencodeLegacyModelPrices.records);
@@ -626,7 +651,7 @@ describe('token price config adapter', () => {
     test('cross-checks local V2 chat rates without treating empty OAuth costs as free', async () => {
         const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
 
-        expect(opencodeModelPrices.captured).toBe('2026-12-22');
+        expect(opencodeModelPrices.captured).toBe('2026-12-23');
         expect(opencodeModelPrices.records).toBe(50);
         expect(opencodeModelPrices.models).toHaveLength(opencodeModelPrices.records);
         expect(new Set(opencodeModelPrices.models.map((model) => `${model.provider}/${model.id}`)).size).toBe(opencodeModelPrices.records);
@@ -659,7 +684,7 @@ describe('token price config adapter', () => {
 
     test('pins every traceable previous selection without inventing providers for the eight unknown historical IDs', () => {
         expect(Object.keys(preRefreshTokenPriceProviders)).toHaveLength(3650);
-        expect(Object.keys(pinnedTokenPriceProviders)).toHaveLength(5645);
+        expect(Object.keys(pinnedTokenPriceProviders)).toHaveLength(5702);
         expect(Object.keys(preRefreshTokenPriceProviders).some((id) => Object.hasOwn(previousTokenPriceProviders, id))).toBe(false);
         const unknownProviders = preRefreshTokenPriceIds.filter((id) => !Object.hasOwn(pinnedTokenPriceProviders, id));
         expect(unknownProviders).toEqual([
@@ -847,6 +872,27 @@ describe('token price config adapter', () => {
         expect(prices[model]).toEqual({ input: 1.25, cached: 0.125, output: 10 });
     });
 
+    test('keeps the December 22 Claude provider even when another reseller ranks higher at the same price', () => {
+        const model = 'anthropic/claude-opus-5-6';
+        const candidates = priceCandidates.get(model) ?? [];
+
+        expect(december22TokenPriceProviders[model]).toBe('llmgateway-providers');
+        expect(selectPriceCandidate(candidates)).toMatchObject({ provider: 'crossmodel', rates: [4, 0.2, 20] });
+        expect(selectPriceCandidate(candidates, pinnedTokenPriceProviders[model])).toMatchObject({
+            provider: 'llmgateway-providers', rates: [4, 0.2, 20]
+        });
+    });
+
+    test('retains the December 22 Cloudflare LoRA rate after that exact ID disappears', async () => {
+        const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
+        const model = '@cf/mistral/mistral-7b-instruct-v0.2-lora';
+
+        expect(december22TokenPriceProviders[model]).toBe('cloudflare-workers-ai');
+        expect(priceCandidates.has(model)).toBe(false);
+        expect(historicalTokenPrices).toContainEqual([model, 0, 0, 0.0001]);
+        expect(prices[model]).toEqual({ input: 0, cached: 0, output: 0.0001 });
+    });
+
     test('retains the December 4 runtime rates when pinned sources disappear', async () => {
         const prices = await new TokenPriceConfigAdapter().loadTokenPrices();
         const mixtral = 'mistralai/mixtral-8x22b-instruct';
@@ -914,7 +960,7 @@ describe('token price config adapter', () => {
             'grok-imagine-image-2.0', 'grok-imagine-video-1.5', 'grok-imagine-video-1.5-lite',
             'tts-1', 'tts-1-hd',
             'happywan', 'qwen-audio-3.1-tts-next',
-            'mistralai/codestral-embed-2505'
+            'mistralai/codestral-embed-2505', 'bytedance/seedance-2.6'
         ]));
         for (const model of [...unpricedModelIds, 'unknown-model']) {
             expect(Object.hasOwn(prices, model)).toBe(false);
