@@ -14,17 +14,19 @@ import december14Providers from './december14TokenPriceProviders.json';
 import december21Retained from './december21RetainedTokenPrices.json';
 import december21Providers from './december21TokenPriceProviders.json';
 import december22Retained from './december22RetainedTokenPrices.json';
+import december22Providers from './december22TokenPriceProviders.json';
+import december23Retained from './december23RetainedTokenPrices.json';
 
-// Public pricing, retrieved 2026-12-22:
-// https://models.dev/api.json?type=all (332 providers, 10,855 base models)
-// SHA-256: 10affe239250f93bc126a2908de629c590e403ee016fc8d99fac171386ee5964.
-// https://models.dev/experimental/v2.0/api.json (334 providers, 11,989 base models)
-// SHA-256: a04f0555afe915244fe52d68a16bc1d1546de4ebd1209782beb3afe986cec61d.
-// modelsDevPrices.json merges the two by exact provider and model ID (336 providers, 12,130 rows).
+// Public pricing, retrieved 2026-12-23:
+// https://models.dev/api.json?type=all (332 providers, 10,874 base models)
+// SHA-256: 53a573d698963c0969d32b6d9af186c9e5381b616ad4050606cc43f603918cc7.
+// https://models.dev/experimental/v2.0/api.json (334 providers, 12,020 base models)
+// SHA-256: d6a753b900250e3e706d2921e711370484f96a00ff308196ad1945be895ee3ac.
+// modelsDevPrices.json merges the two by exact provider and model ID (336 providers, 12,161 rows).
 // Use stable V1 for shared rows and its 189 experimental.modes entries (null if inherited).
-// Usable common base costs agree. V2 also expresses conditional overrides and multipliers;
-// do not infer new flat prices from those. Of 1,275 V2-only rows, 468 have both text token rates,
-// and none declare modes.
+// All 10,291 usable shared base costs agree. V2 also expresses conditional overrides and multipliers;
+// do not infer new flat prices from those. Of 1,287 V2-only rows, 470 have both text token rates,
+// 125 have non-token text units and none declare modes.
 // For V2-only rows use canonical_id and cost.text input.price, input.cache.read and output.price;
 // discard non-token units (e.g. character billing), but keep unpriced rows for explicit ID precedence.
 // Use canonical_model_id for V1; both canonical IDs normalize to canonical. Sort by provider then ID.
@@ -61,12 +63,19 @@ import december22Retained from './december22RetainedTokenPrices.json';
 // december22RetainedTokenPrices.json records six unavailable last-known rates not already
 // represented by the earlier historical fixtures, from the runtime at 7ff9676 (5,653 IDs;
 // SHA-256: 7a90d89b195efda737f80e90edeb3d0f540319d575940af93049f101b8606ff7).
-// opencodeLegacyModelPrices.json and opencodeModelPrices.json are sanitized December 22
-// captures of V1.19.6 `models --refresh --verbose` (86 models) and V2.6.6 `/api/model`
+// december22TokenPriceProviders.json pins the 57 December 22 additions to the providers
+// chosen by the exact prior selector and minimized source at 911a9f8, not by price matching.
+// december23RetainedTokenPrices.json records 35 unavailable last-known rates not already
+// represented by the earlier historical fixtures, from the runtime at 911a9f8 (5,710 IDs;
+// SHA-256: f168dbd9137addad053ddde24ce1d767a6e3a72ea4dbd211dfc6effda5537657).
+// opencodeLegacyModelPrices.json and opencodeModelPrices.json are sanitized December 23
+// captures of V1.19.6 `models --refresh --verbose` (86 models) and V2.6.7 `/api/model`
 // (50 chat models; V2 does not support the V1 flags).
 // They retain only provider/model IDs, upstream IDs and observed text costs (cache.read
 // normalized to cache_read). All captured IDs had published rates; V1 OAuth zeros and V2
 // empty OAuth prices never override those rates. Unpriced media entries are not free token entries.
+// The local captures contain no new IDs or changed rates. All 43 new runtime IDs come from
+// the public catalog, with 21 updated runtime rates and no removed IDs.
 // USD/million text tokens; cache_read -> cached (omitted cache_read defaults to zero).
 // Missing input/output is unpriced, not free. Tiers, cache writes and non-text rates are out of scope.
 // Modes use ID-mode, inherit base costs unless overridden; explicit zeros remain zero.
@@ -158,17 +167,18 @@ export const december4TokenPriceProviders: Record<string, string> = december4Pro
 export const december8TokenPriceProviders: Record<string, string> = december8Providers;
 export const december14TokenPriceProviders: Record<string, string> = december14Providers;
 export const december21TokenPriceProviders: Record<string, string> = december21Providers;
+export const december22TokenPriceProviders: Record<string, string> = december22Providers;
 const november3Providers = Object.fromEntries(november3TokenPriceAdditions.map(([id, provider]) => [id, provider]));
 export const pinnedTokenPriceProviders: Record<string, string> = {
     ...preRefreshTokenPriceProviders, ...previousTokenPriceProviders, ...november3Providers, ...november18TokenPriceProviders,
     ...december4TokenPriceProviders, ...december8TokenPriceProviders, ...december14TokenPriceProviders,
-    ...december21TokenPriceProviders
+    ...december21TokenPriceProviders, ...december22TokenPriceProviders
 };
 const november3Prices: PriceRow[] = november3TokenPriceAdditions.map(([id, , ...rates]) => [id, ...rates]);
 const previousById = new Map([
     ...previousTokenPrices, ...retained as PriceRow[], ...november3Prices, ...december4Retained as PriceRow[],
     ...december8Retained as PriceRow[], ...december14Retained as PriceRow[], ...december21Retained as PriceRow[],
-    ...december22Retained as PriceRow[]
+    ...december22Retained as PriceRow[], ...december23Retained as PriceRow[]
 ].map((row) => [row[0], row]));
 function rank(candidate: Candidate): number {
     if (candidate.provider === 'opencode') return 0;
